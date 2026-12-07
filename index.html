@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Brydge Group au Bénin | Cybersécurité, IA et intelligence économique à Cotonou</title>
-<meta name="description" content="À Cotonou, Brydge Group développe son projet au Bénin autour de la cybersécurité, de l'intelligence artificielle et de l'intelligence économique : conseil, solutions, formations, cursus Estudech et incubation avec FactoryD.">
+<meta name="description" content="Implanté à Cotonou, Brydge Group conseille les entreprises et les institutions du Bénin, met en place des solutions adaptées à leur organisation et forme leurs équipes en cybersécurité, en intelligence artificielle et en intelligence économique.">
 <link rel="icon" href="images/a-mettre-sur-wordpress/favicon-brydge.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2203,6 +2203,27 @@
   /* les trois sous-rubriques du conseil : l'intitulé sur sa propre ligne */
   .maison .offre-points b { display: block; margin-bottom: 2px; }
   .maison .projet-texte p.p-suite { margin-top: 12px; }
+
+  /* ===== Version 2 : nouvel ordre et nouvelles sections ===== */
+  .maison .reseau-arc { margin-top: clamp(30px, 4vw, 48px); }
+  #reseau, #faq { scroll-margin-top: calc(var(--hdr) - 1px); }
+  .maison #cotonou { position: relative !important; top: auto !important; transform: none !important; }
+  .maison #cotonou::after { display: none; }
+  .hero-implant { margin-top: 12px; max-width: 440px; font-size: .95rem; font-weight: 700; color: var(--navy, #192360); }
+  .maison .kin-points { margin-top: 22px; }
+  .maison .kin-points li { font-size: 1.02rem; line-height: 1.65; color: #4a5062; }
+  .maison .kin-points li b { display: inline; margin: 0; color: #131a3a; }
+  .maison .kin-lien { display: inline-flex; margin-top: 26px; }
+  .maison .faq-liste { max-width: 860px; margin: clamp(28px, 4vw, 44px) auto 0; display: grid; gap: 12px; }
+  .maison .faq-item { background: var(--lav-100, #f4f0fc); border-radius: 16px; padding: 0 24px; }
+  .maison .faq-item summary { list-style: none; cursor: pointer; position: relative; padding: 20px 40px 20px 0; font-weight: 700; font-size: 1.05rem; color: #131a3a; }
+  .maison .faq-item summary::-webkit-details-marker { display: none; }
+  .maison .faq-item summary::after { content: "+"; position: absolute; right: 0; top: 50%; transform: translateY(-50%); font-size: 1.6rem; font-weight: 500; color: var(--violet); transition: transform .25s; }
+  .maison .faq-item[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+  .maison .faq-item p { padding: 0 0 22px; font-size: 1rem; line-height: 1.7; color: #4a5062; }
+  .maison .reseau-fin { max-width: 760px; margin: clamp(28px, 4vw, 40px) auto 0; text-align: center; font-weight: 700; font-size: 1.04rem; line-height: 1.7; color: var(--navy, #192360); }
+  /* le parcours du prototype : des photos dans les cercles, comme sur le site RDC */
+  .maison .v1-etapes.trois .v1-rond img { object-fit: cover; }
 </style>
 </head>
 <body>
@@ -2218,9 +2239,9 @@
     </a>
     <nav class="menu" id="menu" aria-label="Navigation principale">
       <a href="#groupe">Qui sommes-nous</a>
-      <a href="#cotonou">Pourquoi Cotonou&#8239;?</a>
       <a href="#offres">Nos offres</a>
-      <a class="groupe-nav" href="https://brydge-group.com/" target="_blank" rel="noopener">Le groupe <span aria-hidden="true">↗</span><span class="sr"> (s'ouvre dans un nouvel onglet)</span></a>
+      <a href="#reseau">Le groupe</a>
+      <a href="#faq">Questions fréquentes</a>
       <a href="#contact" class="contact-menu">Contact</a>
     </nav>
     <a class="btn cta" href="#contact">Contact</a>
@@ -2241,10 +2262,11 @@
   <div class="grille">
     <div class="hero-texte">
       <h1 data-reveal>Brydge Group <em>au Bénin</em></h1>
-      <p class="hero-intro" data-reveal style="--d:80ms">À Cotonou, Brydge Group développe son projet au Bénin autour de la cybersécurité, de l'intelligence artificielle et de l'intelligence économique. Vous souhaitez préparer une décision, choisir un outil ou former vos collaborateurs&#8239;? Découvrez nos prestations et nos formations. Vous pouvez aussi vous renseigner sur un cursus Estudech ou nous présenter un projet entrepreneurial en vue du lancement de FactoryD.</p>
+      <p class="hero-intro" data-reveal style="--d:80ms">Implanté à Cotonou, Brydge Group travaille aux côtés des entreprises et des institutions du Bénin. Nous les conseillons, nous mettons en place des solutions adaptées à leur organisation et nous formons leurs équipes en cybersécurité, en intelligence artificielle et en intelligence économique.</p>
+      <p class="hero-implant" data-reveal style="--d:110ms">Le Bénin fait partie du réseau Brydge Group, présent en Europe, en Afrique et en Amérique du Nord.</p>
       <div class="btn-row" data-reveal style="--d:140ms">
-        <a class="btn btn-navy" href="#offres">Découvrir nos prestations et formations</a>
-        <a class="btn btn-line" href="#cotonou">Pourquoi Cotonou&#8239;?</a>
+        <a class="btn btn-navy" href="#offres">Voir nos offres</a>
+        <a class="btn btn-line" href="#contact">Nous décrire votre besoin</a>
       </div>
     </div>
     <!-- la personne en très grand, les trois traits des entités sous elle -->
@@ -2261,84 +2283,53 @@
 
 <div class="maison">
 
-<!-- ===================== QUI SOMMES-NOUS : PRÉSENTATION DE BRYDGE GROUP ===================== -->
+<!-- ===================== QUI SOMMES-NOUS : BRYDGE GROUP BÉNIN ===================== -->
 <section class="band-white on-light cdc" id="groupe">
   <div class="shell">
     <div class="pres-tete">
       <div>
         <span class="eyebrow" data-reveal><span class="tri"></span>Qui sommes-nous</span>
         <h2 class="sec-title" data-draw>
-        <span class="w" style="--wd:0ms">Une</span>
-        <span class="w" style="--wd:45ms">école,</span>
-        <span class="w" style="--wd:90ms">une</span>
-        <span class="w" style="--wd:135ms">expertise,</span>
-        <span class="w" style="--wd:180ms">un</span>
-        <span class="w" style="--wd:225ms">incubateur</span>
-        <span class="w" style="--wd:270ms">:</span>
-        <span class="w" style="--wd:315ms">un</span>
-        <span class="w" style="--wd:360ms">seul</span>
-        <span class="w" style="--wd:405ms">groupe</span>
+        <span class="w" style="--wd:0ms">Brydge</span>
+        <span class="w" style="--wd:45ms">Group</span>
+        <span class="w" style="--wd:90ms">au</span>
+        <span class="w" style="--wd:135ms">Bénin&#8239;:</span>
+        <span class="w" style="--wd:180ms">conseil,</span>
+        <span class="w" style="--wd:225ms">solutions,</span>
+        <span class="w" style="--wd:270ms">formation</span>
         </h2>
       </div>
       <div class="pres-txt">
-        <p data-reveal style="--d:100ms">Brydge Group est né d'une conviction&#8239;: les compétences, la sécurité des organisations et l'innovation progressent mieux lorsqu'elles avancent ensemble. Le groupe réunit pour cela une école supérieure, une entreprise de cybersécurité et un incubateur, pilotés par une même direction.</p>
+        <p data-reveal style="--d:100ms">Brydge Group Bénin représente Brydge Group au Bénin. Depuis Cotonou, nous aidons les organisations à préparer leurs décisions, à adopter les bons outils et à faire progresser leurs équipes.</p>
         <p data-reveal style="--d:140ms">Les trois entités travaillent en boucle. Ce que les experts observent chez les clients devient matière à enseigner, les personnes formées rejoignent ou renforcent les organisations, et les besoins repérés en chemin donnent naissance à de nouveaux projets.</p>
-        <p class="fort" data-reveal style="--d:180ms">Au Bénin, Brydge Group fait vivre cette boucle depuis Cotonou, avec les organisations, les professionnels et les entrepreneurs béninois.</p>
+        <p class="fort" data-reveal style="--d:180ms">Brydge Group Bénin fait vivre cette boucle à Cotonou, aux côtés des organisations, des professionnels et des entrepreneurs béninois.</p>
       </div>
     </div>
     <div class="eco eco-arc" id="eco-arc">
       <article class="eco-carte">
-        <span class="logo-ent"><img src="images/a-mettre-sur-wordpress/logo-estudech.webp" alt="" width="360" height="360" loading="lazy"></span>
-        <span class="role">Enseigner</span>
-        <h3>Estudech</h3>
-        <p>L'école de Brydge Group. Des enseignements bâtis à partir de situations réelles, où la pratique et la mise en situation comptent autant que les connaissances.</p>
+        <span class="role">Éclairer</span>
+        <h3>Conseil et prestations</h3>
+        <p>Des analyses en cybersécurité, en intelligence artificielle et en intelligence économique pour préparer vos décisions.</p>
       </article>
       <article class="eco-carte">
-        <span class="logo-ent"><img src="images/a-mettre-sur-wordpress/logo-sicare.webp" alt="" width="360" height="360" loading="lazy"></span>
-        <span class="role">Défendre</span>
-        <h3>SICARE</h3>
-        <p>La cybersécurité au service des organisations&#8239;: évaluation des risques, protection des systèmes, entraînement à la gestion de crise et formation des équipes.</p>
+        <span class="role">Équiper</span>
+        <h3>Solutions et intégration</h3>
+        <p>Des outils choisis pour vos équipes et votre environnement, essayés à petite échelle avant d'être étendus.</p>
       </article>
       <article class="eco-carte">
-        <span class="logo-ent"><img src="images/a-mettre-sur-wordpress/logo-factoryd.webp" alt="" width="360" height="360" loading="lazy"></span>
-        <span class="role">Lancer</span>
-        <h3>FactoryD</h3>
-        <p>L'incubateur de Brydge Group, pour confronter une idée à ses futurs utilisateurs et la transformer en entreprise. Lancement prévu en janvier 2027.</p>
+        <span class="role">Transmettre</span>
+        <h3>Formations professionnelles</h3>
+        <p>Des sessions bâties à partir des situations réelles que vivent vos collaborateurs.</p>
       </article>
     </div>
     <div class="entites-fin" data-reveal>
-      <p>À Cotonou, ces trois savoir-faire sont mobilisés pour les acteurs béninois.</p>
+      <p>Un seul interlocuteur à Cotonou pour ces trois métiers&#8239;: Brydge Group Bénin.</p>
       <a class="btn btn-navy" href="https://brydge-group.com/" target="_blank" rel="noopener">Découvrir Brydge Group <span aria-hidden="true">↗</span><span class="sr"> (s'ouvre dans un nouvel onglet)</span></a>
     </div>
   </div>
 </section>
 
-<!-- ===================== POURQUOI COTONOU ? ===================== -->
-<section class="band-white on-light cdc" id="cotonou">
-  <div class="shell">
-    <!-- le titre et le texte à gauche, la photo à droite, de la même hauteur que le texte -->
-    <div class="impl-tete ville-tete">
-      <div class="impl-txt">
-        <div class="impl-titre">
-          <span class="eyebrow" data-reveal><span class="tri"></span>Brydge Group au Bénin</span>
-          <h2 class="sec-title" data-draw>
-            <span class="w" style="--wd:0ms">Pourquoi</span>
-            <span class="w" style="--wd:45ms">Cotonou&#8239;?</span>
-          </h2>
-        </div>
-        <p data-reveal style="--d:120ms">À Cotonou, deux lieux éclairent notre choix. Autour du port, des entreprises organisent quotidiennement des échanges avec des interlocuteurs étrangers. À Sèmè One, des étudiants, des professionnels et des entrepreneurs se côtoient autour de programmes de formation et d'incubation. Ces deux réalités nous intéressent pour une même raison&#8239;: pour qu'une idée devienne utile, il faut pouvoir la confronter à celles et ceux qui vont s'en servir.</p>
-        <p data-reveal style="--d:160ms">C'est cette proximité que nous recherchons au Bénin. Nous voulons donner aux professionnels béninois la possibilité de proposer des sujets d'enseignement à Estudech, aux organisations un interlocuteur pour leurs projets technologiques, et aux entrepreneurs l'occasion de tester une première version de leur solution avec des utilisateurs.</p>
-        <p class="fort" data-reveal style="--d:200ms">Un projet né à Cotonou peut répondre à un besoin partagé par des entreprises dans bien d'autres pays. Lorsque ses premiers résultats le justifient, nous souhaitons pouvoir ouvrir notre réseau international à l'équipe qui le porte, sur les marchés qu'elle aura choisis.</p>
-      </div>
-      <!-- PHOTO PROVISOIRE : à remplacer par une photographie autorisée de Cotonou (le port, Sèmè One…) -->
-      <figure class="ville-photo" data-reveal>
-        <img src="images/a-mettre-sur-wordpress/voie-4.webp" alt="Des professionnels échangent autour d'un ordinateur lors d'une séance de travail" width="1000" height="750" loading="lazy">
-      </figure>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== NOS OFFRES : CINQ RUBRIQUES AU MÊME NIVEAU ===================== -->
+<!-- ===================== NOS OFFRES : TROIS RUBRIQUES AU LANCEMENT ===================== -->
 <section class="on-light cdc offres-onglets" id="offres">
   <!-- les cinq offres en onglets : titres aux couleurs des entités (SICARE bleu, Solutions navy, Estudech violet, FactoryD vert).
        Pas de défilement automatique : le visiteur choisit. Sur téléphone, flèches et points pour passer d'une offre à l'autre. -->
@@ -2367,16 +2358,20 @@
         <button class="po-onglet" id="formations" type="button" role="tab" aria-selected="false" aria-controls="formations-panneau" style="--c:#7fd3ea; --t:#1fa3cc" data-i="2">
           <span class="po-titre">Formations professionnelles</span><span class="po-trait"></span>
         </button>
-        <button class="po-onglet" id="cursus" type="button" role="tab" aria-selected="false" aria-controls="cursus-panneau" style="--c:#c9a9f2; --t:#9061dc" data-i="3">
+        <!-- OFFRE HORS PÉRIMÈTRE AU LANCEMENT (à réactiver plus tard)
+<button class="po-onglet" id="cursus" type="button" role="tab" aria-selected="false" aria-controls="cursus-panneau" style="- -c:#c9a9f2; - -t:#9061dc" data-i="3">
           <span class="po-titre">Cursus en technologies stratégiques</span><span class="po-trait"></span>
         </button>
-        <button class="po-onglet" id="incubation" type="button" role="tab" aria-selected="false" aria-controls="incubation-panneau" style="--c:#61d99b; --t:#16a862" data-i="4">
+-->
+        <!-- OFFRE HORS PÉRIMÈTRE AU LANCEMENT (à réactiver plus tard)
+<button class="po-onglet" id="incubation" type="button" role="tab" aria-selected="false" aria-controls="incubation-panneau" style="- -c:#61d99b; - -t:#16a862" data-i="4">
           <span class="po-titre">Entrepreneuriat et incubation</span><span class="po-trait"></span>
         </button>
+-->
         </div>
         <button class="po-fleche po-suiv" type="button" aria-label="Offre suivante">›</button>
       </div>
-      <div class="po-points" aria-hidden="true"><button class="po-point actif" type="button" style="--c:#1fa3cc" data-i="0" aria-label="Conseil et prestations"></button><button class="po-point" type="button" style="--c:#192360" data-i="1" aria-label="Solutions et intégration"></button><button class="po-point" type="button" style="--c:#1fa3cc" data-i="2" aria-label="Formations professionnelles"></button><button class="po-point" type="button" style="--c:#9061dc" data-i="3" aria-label="Cursus en technologies stratégiques"></button><button class="po-point" type="button" style="--c:#16a862" data-i="4" aria-label="Entrepreneuriat et incubation"></button></div>
+      <div class="po-points" aria-hidden="true"><button class="po-point actif" type="button" style="--c:#1fa3cc" data-i="0" aria-label="Conseil et prestations"></button><button class="po-point" type="button" style="--c:#192360" data-i="1" aria-label="Solutions et intégration"></button><button class="po-point" type="button" style="--c:#1fa3cc" data-i="2" aria-label="Formations professionnelles"></button></div>
       <div class="po-scene">
         <article class="po-panneau actif" id="conseil-panneau" role="tabpanel" style="--c:#7fd3ea; --t:#1fa3cc" data-i="0">
           <div class="po-photo"><img src="images/a-mettre-sur-wordpress/expertise.jpg" alt="Deux consultants analysent des données de sécurité sur leurs écrans" loading="lazy"></div>
@@ -2390,14 +2385,18 @@
           <div class="po-photo"><img src="images/a-mettre-sur-wordpress/part-investisseurs.jpg" alt="Une salle de formation : des participants suivent une séance devant leurs ordinateurs" loading="lazy"></div>
           <div class="po-texte"><h3>Formations professionnelles</h3><p>Une équipe achats veut vérifier les informations disponibles sur un fournisseur. Un service administratif veut utiliser une IA pour préparer une synthèse et en contrôler les sources. Une direction souhaite s'entraîner à maintenir l'activité pendant une crise cyber. À partir de la situation que vous rencontrez, nous pouvons étudier avec vous les compétences à travailler, le public concerné et le format d'une formation courte.</p><a class="pr-cta" href="?objet=formation#contact" data-objet="formation"><span>Former mon équipe</span><span class="pr-fl" aria-hidden="true">→</span></a></div>
         </article>
-        <article class="po-panneau" id="cursus-panneau" role="tabpanel" style="--c:#c9a9f2; --t:#9061dc" data-i="3">
+        <!-- OFFRE HORS PÉRIMÈTRE AU LANCEMENT (à réactiver plus tard)
+<article class="po-panneau" id="cursus-panneau" role="tabpanel" style="- -c:#c9a9f2; - -t:#9061dc" data-i="3">
           <div class="po-photo"><img src="images/a-mettre-sur-wordpress/part-academique.jpg" alt="Des étudiants sur le campus d’une école supérieure" loading="lazy"></div>
           <div class="po-texte"><h3>Cursus en technologies stratégiques</h3><p>Vous exercez au Bénin et souhaitez poursuivre vos études tout en conservant votre activité&#8239;? Estudech, l'école de Brydge Group, développe ses enseignements en cybersécurité, en intelligence artificielle et data, ainsi qu'en intelligence économique. Parmi les premiers parcours en préparation, le MBA Cyber Tech s'adresse aux professionnels qui souhaitent approfondir la défense des systèmes. Le MBA Cyber GRC porte sur la gouvernance, les risques et la conformité. Contactez-nous pour connaître les programmes, le rythme des cours et les modalités d'accès depuis le Bénin.</p><a class="pr-cta" href="?objet=cursus#contact" data-objet="cursus"><span>Me renseigner sur les cursus Estudech</span><span class="pr-fl" aria-hidden="true">→</span></a></div>
         </article>
-        <article class="po-panneau" id="incubation-panneau" role="tabpanel" style="--c:#61d99b; --t:#16a862" data-i="4">
+-->
+        <!-- OFFRE HORS PÉRIMÈTRE AU LANCEMENT (à réactiver plus tard)
+<article class="po-panneau" id="incubation-panneau" role="tabpanel" style="- -c:#61d99b; - -t:#16a862" data-i="4">
           <div class="po-photo"><img src="images/a-mettre-sur-wordpress/innovation.jpg" alt="Une jeune équipe d’entrepreneurs travaille sur son prototype" loading="lazy"></div>
-          <div class="po-texte"><h3>Entrepreneuriat et incubation</h3><p>Vous développez un service ou un produit au Bénin&#8239;? Avec FactoryD, dont le lancement est prévu en janvier 2027, Brydge Group prépare un accompagnement ouvert aux entrepreneurs et aux étudiants. Une première étape peut consister à observer comment vos futurs clients travaillent aujourd'hui, puis à leur faire essayer un prototype construit avec les moyens disponibles. Selon la question à résoudre, un mentor, des étudiants d'Estudech ou des experts de SICARE pourraient vous accompagner. Le réseau commercial du groupe pourra ensuite contribuer à la diffusion des projets arrivés à maturité.</p><a class="pr-cta" href="?objet=incubation#contact" data-objet="incubation"><span>Présenter un projet d'incubation</span><span class="pr-fl" aria-hidden="true">→</span></a></div>
+          <div class="po-texte"><h3>Entrepreneuriat et incubation</h3><p>Vous développez un service ou un produit au Bénin&#8239;? Avec FactoryD, Brydge Group propose un accompagnement ouvert aux entrepreneurs et aux étudiants. Une première étape peut consister à observer comment vos futurs clients travaillent aujourd'hui, puis à leur faire essayer un prototype construit avec les moyens disponibles. Selon la question à résoudre, un mentor, des étudiants d'Estudech ou des experts de SICARE pourraient vous accompagner. Le réseau commercial du groupe pourra ensuite contribuer à la diffusion des projets arrivés à maturité.</p><a class="pr-cta" href="?objet=incubation#contact" data-objet="incubation"><span>Présenter un projet d'incubation</span><span class="pr-fl" aria-hidden="true">→</span></a></div>
         </article>
+-->
       </div>
     </div>
   </div>
@@ -2412,24 +2411,24 @@
       <p class="terrain-intro" data-reveal style="--d:120ms">Prenons une entreprise qui répond à des appels d'offres. Ses collaborateurs dépouillent des dossiers volumineux pour repérer les pièces demandées et les dates à respecter.</p>
     </div>
 
-    <!-- les trois entités, dans l'ordre du récit, reliées par la liane -->
+    <!-- les trois étapes du récit, reliées par la liane -->
     <div class="v1">
       <svg class="scribble v1-liane liane-jaune" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"><path d="M20 70 C 140 10, 230 110, 360 62 S 600 20, 680 66 S 880 110, 980 50" stroke="#ffd23f"/></svg>
       <ol class="v1-etapes trois">
         <li class="v1-etape" style="--c:#c9a9f2; --d:0ms" data-reveal>
-          <span class="v1-rond logo"><img src="images/a-mettre-sur-wordpress/logo-estudech.webp" alt="" loading="lazy"></span>
-          <h4>Estudech</h4>
-          <p>Avec leur accord, un enseignant d'Estudech pourrait proposer aux étudiants un exercice sur des dossiers publics&#8239;: comparer une lecture manuelle à une extraction assistée par IA, puis retrouver le passage qui justifie chaque réponse.</p>
+          <span class="v1-rond"><img src="images/a-mettre-sur-wordpress/part-academique.jpg" alt="" loading="lazy"><b>1</b></span>
+          <h4>L'exercice</h4>
+          <p>Avec l'accord de l'entreprise, nous pourrions en tirer un exercice sur des dossiers publics&#8239;: comparer une lecture manuelle à une extraction assistée par IA, puis retrouver le passage qui justifie chaque réponse.</p>
         </li>
         <li class="v1-etape" style="--c:#61d99b; --d:180ms" data-reveal>
-          <span class="v1-rond logo"><img src="images/a-mettre-sur-wordpress/logo-factoryd.webp" alt="" loading="lazy"></span>
-          <h4>FactoryD</h4>
-          <p>Si un entrepreneur souhaite transformer cet exercice en outil, FactoryD pourrait l'aider à tester un prototype avec des utilisateurs.</p>
+          <span class="v1-rond"><img src="images/a-mettre-sur-wordpress/innovation.jpg" alt="" loading="lazy"><b>2</b></span>
+          <h4>Le prototype</h4>
+          <p>Si un entrepreneur veut faire de cet exercice un outil, nous pourrions l'aider à essayer un prototype avec ses futurs utilisateurs.</p>
         </li>
         <li class="v1-etape" style="--c:#7fd3ea; --d:360ms" data-reveal>
-          <span class="v1-rond logo"><img src="images/a-mettre-sur-wordpress/logo-sicare.webp" alt="" loading="lazy"></span>
-          <h4>SICARE</h4>
-          <p>SICARE pourrait intervenir sur une question précise&#8239;: comment séparer les documents publics des offres confidentielles que prépare chaque entreprise&#8239;?</p>
+          <span class="v1-rond"><img src="images/a-mettre-sur-wordpress/expertise.jpg" alt="" loading="lazy"><b>3</b></span>
+          <h4>La sécurité</h4>
+          <p>Nos experts pourraient traiter une question précise&#8239;: comment tenir à l'écart des documents publics les offres confidentielles que prépare chaque entreprise&#8239;?</p>
         </li>
       </ol>
     </div>
@@ -2445,6 +2444,139 @@
   </div>
 </section>
 
+
+<!-- ===================== UN GROUPE INTERNATIONAL DERRIÈRE VOUS ===================== -->
+<section class="band-lav on-light cdc" id="reseau">
+  <div class="shell">
+    <div class="loop-head">
+      <span class="eyebrow" data-reveal><span class="tri"></span>Le groupe</span>
+      <h2 class="sec-title" data-draw>
+        <span class="w" style="--wd:0ms">Des</span>
+        <span class="w" style="--wd:45ms">méthodes</span>
+        <span class="w" style="--wd:90ms">construites</span>
+        <span class="w" style="--wd:135ms">en</span>
+        <span class="w" style="--wd:180ms">France</span>
+      </h2>
+      <p class="terrain-intro" data-reveal style="--d:120ms">Brydge Group Bénin bénéficie de l'expérience, des méthodes et du réseau que Brydge Group a bâtis en France. C'est lui qui mène vos missions au Bénin.</p>
+    </div>
+    <div class="eco eco-arc reseau-arc" id="eco-arc-2">
+      <article class="eco-carte">
+        <span class="logo-ent"><img src="images/a-mettre-sur-wordpress/logo-estudech.webp" alt="" width="360" height="360" loading="lazy"></span>
+        <h3>Estudech</h3>
+        <p>L'école de Brydge Group, consacrée aux technologies stratégiques&#8239;: cybersécurité, intelligence artificielle et data, intelligence économique.</p>
+      </article>
+      <article class="eco-carte">
+        <span class="logo-ent"><img src="images/a-mettre-sur-wordpress/logo-sicare.webp" alt="" width="360" height="360" loading="lazy"></span>
+        <h3>SICARE</h3>
+        <p>Le pôle cybersécurité du groupe&#8239;: analyse des risques, protection des systèmes, préparation aux crises et formation des équipes.</p>
+      </article>
+      <article class="eco-carte">
+        <span class="logo-ent"><img src="images/a-mettre-sur-wordpress/logo-factoryd.webp" alt="" width="360" height="360" loading="lazy"></span>
+        <h3>FactoryD</h3>
+        <p>L'incubateur du groupe, qui accompagne les porteurs de projet de l'idée jusqu'à une entreprise viable.</p>
+      </article>
+    </div>
+    <p class="reseau-fin" data-reveal>Au Bénin, Brydge Group Bénin applique ce modèle et reste votre seul interlocuteur, de la première prise de contact jusqu'à la fin de la mission.</p>
+    <div class="entites-fin" data-reveal>
+      <div class="btn-row">
+        <a class="btn btn-navy" href="https://brydge-group.com/" target="_blank" rel="noopener">Le site du groupe <span aria-hidden="true">↗</span><span class="sr"> (s'ouvre dans un nouvel onglet)</span></a>
+        <a class="btn btn-line" href="https://brydge-group.com/notre-modele/" target="_blank" rel="noopener">Comprendre notre modèle <span aria-hidden="true">↗</span><span class="sr"> (s'ouvre dans un nouvel onglet)</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== POURQUOI COTONOU ? ===================== -->
+<section class="band-white on-light cdc" id="cotonou">
+  <div class="shell">
+    <!-- le titre et le texte à gauche, la photo à droite, de la même hauteur que le texte -->
+    <div class="impl-tete ville-tete">
+      <div class="impl-txt">
+        <div class="impl-titre">
+          <span class="eyebrow" data-reveal><span class="tri"></span>Brydge Group au Bénin</span>
+          <h2 class="sec-title" data-draw>
+            <span class="w" style="--wd:0ms">Pourquoi</span>
+            <span class="w" style="--wd:45ms">Cotonou&#8239;?</span>
+          </h2>
+        </div>
+        <p data-reveal style="--d:120ms">Notre présence à Cotonou vous donne un interlocuteur proche, qui connaît votre environnement et peut rencontrer vos équipes. Avec Brydge Group Bénin, vous pouvez&#8239;:</p>
+        <ul class="offre-points kin-points" data-reveal style="--d:160ms">
+          <li><b>Présenter votre situation</b> à une équipe qui prend le temps de l'analyser avec vous.</li>
+          <li><b>Fixer ensemble le cadre de l'intervention</b>&#8239;: les objectifs, les services concernés et le résultat visé.</li>
+          <li><b>Choisir les compétences à réunir</b>, qu'il s'agisse de conseil, d'intégration de solutions ou de formation.</li>
+        </ul>
+        <a class="btn btn-navy kin-lien" href="#contact" data-reveal style="--d:200ms">Parler de votre projet</a>
+      </div>
+      <!-- PHOTO PROVISOIRE : à remplacer par une photographie autorisée de Cotonou -->
+      <figure class="ville-photo" data-reveal>
+        <img src="images/a-mettre-sur-wordpress/voie-4.webp" alt="Des professionnels échangent autour d'un ordinateur lors d'une séance de travail" width="1000" height="750" loading="lazy">
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== QUESTIONS FRÉQUENTES ===================== -->
+<section class="band-white on-light cdc" id="faq">
+  <div class="shell">
+    <div class="loop-head">
+      <span class="eyebrow" data-reveal><span class="tri"></span>Questions fréquentes</span>
+      <h2 class="sec-title" data-draw>
+        <span class="w" style="--wd:0ms">Ce</span>
+        <span class="w" style="--wd:45ms">que</span>
+        <span class="w" style="--wd:90ms">l'on</span>
+        <span class="w" style="--wd:135ms">nous</span>
+        <span class="w" style="--wd:180ms">demande</span>
+        <span class="w" style="--wd:225ms">souvent</span>
+      </h2>
+    </div>
+    <div class="faq-liste">
+      <details class="faq-item" data-reveal style="--d:0ms">
+        <summary>Qui assure les missions au Bénin&#8239;?</summary>
+        <p>Brydge Group Bénin. Nous restons votre interlocuteur du premier contact jusqu'à la fin de la mission ou de la formation.</p>
+      </details>
+      <details class="faq-item" data-reveal style="--d:60ms">
+        <summary>Quelle est la place d'Estudech, de SICARE et de FactoryD&#8239;?</summary>
+        <p>Ce sont les trois entités de Brydge Group&#8239;: son école, son expertise en cybersécurité et son incubateur. Brydge Group Bénin s'appuie sur leurs méthodes pour mener vos missions de conseil, d'intégration et de formation.</p>
+      </details>
+      <details class="faq-item" data-reveal style="--d:120ms">
+        <summary>À qui s'adressent vos services&#8239;?</summary>
+        <p>Aux entreprises et aux institutions qui ont besoin d'un conseil, d'une solution à mettre en place ou d'une formation pour leurs équipes. Un court message suffit pour commencer.</p>
+      </details>
+      <details class="faq-item" data-reveal style="--d:180ms">
+        <summary>Comment se passe le premier contact&#8239;?</summary>
+        <p>Vous nous expliquez la question qui se pose ou l'objectif visé. Nous définissons ensuite avec vous le périmètre de l'intervention, son contenu et le format qui convient à vos équipes.</p>
+      </details>
+      <details class="faq-item" data-reveal style="--d:240ms">
+        <summary>Comment obtenir une proposition&#8239;?</summary>
+        <p>Remplissez le formulaire de contact en indiquant l'objet de votre demande&#8239;: conseil, solution et intégration ou formation professionnelle. Nous vous recontactons pour préciser le besoin, puis nous vous adressons une proposition.</p>
+      </details>
+    </div>
+    <div class="entites-fin" data-reveal>
+      <a class="btn btn-navy" href="?objet=autre#contact" data-objet="autre">Nous poser une autre question</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SECTIONS À ACTIVER QUAND LE CONTENU RÉEL EXISTE =====================
+     Retirer les marques de commentaire et compléter. Ne jamais publier de contenu inventé.
+
+<section class="band-lav on-light cdc" id="equipe">
+  <div class="shell">
+    <span class="eyebrow"><span class="tri"></span>Vos interlocuteurs</span>
+    <h2 class="sec-title">Vos interlocuteurs à Cotonou</h2>
+    (Une carte par personne : photo, nom, fonction, contact. Uniquement avec son accord de publication.)
+  </div>
+</section>
+
+<section class="band-white on-light cdc" id="references">
+  <div class="shell">
+    <span class="eyebrow"><span class="tri"></span>Au Bénin</span>
+    <h2 class="sec-title">Partenaires, références et actualités</h2>
+    (Au moins deux éléments réels, autorisés ou datés.)
+  </div>
+</section>
+     ================================================================================== -->
+
 </div><!-- /.maison -->
 
 <!-- ===================== CONTACT ===================== -->
@@ -2453,7 +2585,7 @@
     <div>
       <span class="pill-label" data-reveal>Contact</span>
       <h2 class="sec-title" data-reveal style="--d:80ms">Contacter Brydge Group au Bénin</h2>
-      <p class="sec-lead" data-reveal style="--d:120ms">Parlez-nous de ce que vous souhaitez réaliser. Vous pouvez nous écrire au nom d'une organisation ou à titre individuel pour une formation, un cursus ou un projet entrepreneurial. Quelques lignes suffisent pour engager un premier échange.</p>
+      <p class="sec-lead" data-reveal style="--d:120ms">Dites-nous ce que vous cherchez à accomplir. Que vous écriviez pour une entreprise ou une institution, nous étudions les demandes de conseil, d'intégration de solutions et de formation professionnelle. Un court message suffit pour démarrer.</p>
       <p class="sous-form" data-reveal style="--d:160ms">Vous représentez une école, une institution ou un réseau d'entrepreneurs&#8239;? <span data-lien-africa>Découvrez les possibilités de partenariat avec Brydge Group en Afrique.</span></p>
     </div>
 
@@ -2484,8 +2616,6 @@
               <option value="conseil">Prestation de conseil</option>
               <option value="solution">Solution et intégration</option>
               <option value="formation">Formation professionnelle</option>
-              <option value="cursus">Cursus Estudech</option>
-              <option value="incubation">Incubation et entrepreneuriat</option>
               <option value="partenariat">Partenariat</option>
               <option value="autre">Autre demande</option>
             </select>
@@ -2604,16 +2734,16 @@
     <div class="haut">
       <div class="marque-ftr">
         <div class="logo-ftr"><img src="images/afrique/logo-brydge-group-blanc.webp" alt="Brydge Group" width="640" height="215" loading="lazy"><span class="territoire-ftr">Bénin</span></div>
-        <p>Brydge Group Bénin est une implantation de Brydge Group, qui réunit une école, des entreprises d'expertise et un incubateur entre l'Europe, l'Afrique et l'Amérique du Nord.</p>
+        <p>Brydge Group Bénin fait partie de Brydge Group, qui rassemble une école, des entreprises d'expertise et un incubateur en Europe, en Afrique et en Amérique du Nord.</p>
         <a class="groupe-lien-ftr" href="https://brydge-group.com/" target="_blank" rel="noopener">Découvrir le groupe <span aria-hidden="true">↗</span><span class="sr"> (s'ouvre dans un nouvel onglet)</span></a>
       </div>
       <div>
         <h4>Nos offres</h4>
-        <ul><li><a href="#conseil">Conseil et prestations</a></li><li><a href="#solutions">Solutions et intégration</a></li><li><a href="#formations">Formations professionnelles</a></li><li><a href="#cursus">Cursus Estudech</a></li><li><a href="#incubation">Entrepreneuriat et incubation</a></li></ul>
+        <ul><li><a href="#conseil">Conseil et prestations</a></li><li><a href="#solutions">Solutions et intégration</a></li><li><a href="#formations">Formations professionnelles</a></li></ul>
       </div>
       <div>
         <h4>Brydge Group au Bénin</h4>
-        <ul><li><a href="#groupe">Qui sommes-nous</a></li><li><a href="#cotonou">Pourquoi Cotonou&#8239;?</a></li><li><a href="#offres">Nos offres</a></li><li><a href="#prototype">Du besoin au prototype</a></li><li><a href="#contact">Contact</a></li></ul>
+        <ul><li><a href="#groupe">Qui sommes-nous</a></li><li><a href="#offres">Nos offres</a></li><li><a href="#prototype">Du besoin au prototype</a></li><li><a href="#reseau">Le groupe</a></li><li><a href="#cotonou">Pourquoi Cotonou&#8239;?</a></li><li><a href="#faq">Questions fréquentes</a></li><li><a href="#contact">Contact</a></li></ul>
       </div>
       <div>
         <h4>Le groupe</h4>
@@ -2660,7 +2790,7 @@ window.SITE_BENIN = {
         liens.forEach(function (a) { a.classList.toggle('actif', a.getAttribute('href') === '#' + e.target.id); });
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    ['top', 'groupe', 'cotonou', 'offres', 'prototype', 'contact'].forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
+    ['top', 'groupe', 'offres', 'prototype', 'reseau', 'cotonou', 'faq', 'contact'].forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
   }
 
   /* ---------- liens à activer à la publication ---------- */
@@ -2812,7 +2942,7 @@ window.SITE_BENIN = {
   }
 
   /* ---------- « Nos offres » : recouvrement de la section précédente, cartes empilées ---------- */
-  var kin = document.getElementById('cotonou');
+  var kin = null; /* « Pourquoi Cotonou ? » est désormais plus bas : plus de recouvrement */
   var offres = document.getElementById('offres');
   var cartesO = offres ? [].slice.call(offres.querySelectorAll('.projet')) : [];
   cartesO.forEach(function (c, i) { c.style.setProperty('--i', i); });
@@ -2843,8 +2973,9 @@ window.SITE_BENIN = {
 
 
   /* ---------- les trois entités : une carte monte, puis les deux autres sortent de derrière ---------- */
-  var arc = document.getElementById('eco-arc');
-  if (arc) {
+  ['eco-arc', 'eco-arc-2'].forEach(function (id) {
+    var arc = document.getElementById(id);
+    if (!arc) return;
     var lancer = function () { arc.classList.add('monte'); setTimeout(function () { arc.classList.add('ouvre'); }, reduit ? 0 : 850); };
     if (reduit || !('IntersectionObserver' in window)) lancer();
     else {
@@ -2853,7 +2984,7 @@ window.SITE_BENIN = {
       }, { threshold: 0.3 });
       ao.observe(arc);
     }
-  }
+  });
 
   /* une ancre ouverte directement : on se replace une fois la page chargée.
      Pas lors d'une actualisation : le navigateur garde alors l'endroit où l'on était. */
